@@ -1,0 +1,17 @@
+.git
+.gitignore
+*.md
+evidence/
+kubernetes/
+scripts/
+Barakat Third Semester Assessments (1).txt
+Server/MuchToDo/.env
+Server/MuchToDo/bin/
+Server/MuchToDo/*.test
+Server/MuchToDo/coverage.*
+Server/MuchToDo/*.out
+Server/MuchToDo/mongodb.key
+Server/MuchToDo/mongo-keyfile
+Server/MuchToDo/internal/handlers/handlers_test.go.cp
+Server/MuchToDo/docker-compose.yaml
+Server/MuchToDo/docker-compose.test.yaml

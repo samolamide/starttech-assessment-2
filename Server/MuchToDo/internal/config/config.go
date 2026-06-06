@@ -1,6 +1,8 @@
 package config
 
 import (
+	"strings"
+
 	"github.com/spf13/viper"
 )
 
@@ -25,6 +27,15 @@ func LoadConfig(path string) (config Config, err error) {
 	viper.SetConfigType("env")
 
 	viper.AutomaticEnv()
+	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
+
+	for _, key := range []string{
+		"PORT", "MONGO_URI", "DB_NAME", "JWT_SECRET_KEY",
+		"JWT_EXPIRATION_HOURS", "ENABLE_CACHE", "REDIS_ADDR",
+		"REDIS_PASSWORD", "LOG_LEVEL", "LOG_FORMAT",
+	} {
+		_ = viper.BindEnv(key)
+	}
 
 	// Set default values
 	viper.SetDefault("PORT", "8080")
